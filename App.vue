@@ -70,16 +70,28 @@ const couponResultsStorageKey = 'browndust2-l2d-viewer-coupon-results'
 const couponNickname = ref((() => { try { return window.localStorage.getItem(couponNicknameStorageKey) || '' } catch { return '' } })())
 const couponResultStore = ref((() => { try { const value = JSON.parse(window.localStorage.getItem(couponResultsStorageKey) || '{}'); return value && typeof value === 'object' ? value : {} } catch { return {} } })())
 const couponList = [
-  { code: 'BURAJOMGMGAN', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '22/11/2026' },
-  { code: 'BD2RADIOMINE', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026' },
-  { code: '2026BD2NOV', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026' },
-  { code: 'BD2RADIOWOLF', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026' },
+  { code: 'BURAJOMGMGAN', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '22/11/2026', expiresAt: '2026-11-22T17:59:00Z' },
+  { code: 'BD2RADIOMINE', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00Z' },
+  { code: '2026BD2NOV', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00Z' },
+  { code: 'BD2RADIOWOLF', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00Z' },
   { code: 'COFFEEWITHMASTER', reward: 'Dias x600', rewardRu: 'Dias x600', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'BD22026SUMMER', reward: 'Refining Powder x100k', rewardRu: 'Refining Powder x100k', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'SQUARE1000DEKO', reward: 'Deco Coin x1000', rewardRu: 'Deco Coin x1000', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'BD2025SUMMER', reward: '5* Contract x1', rewardRu: '5* Contract x1', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'Waiting4legend', reward: 'Venomous Touch III x1', rewardRu: 'Venomous Touch III x1', expires: 'Permanent', expiresRu: 'Бессрочный' },
 ]
+const couponNow = ref(Date.now())
+const activeCouponList = computed(() => {
+  couponNow.value
+  return couponList.filter(coupon => !coupon.expiresAt || Date.parse(coupon.expiresAt) > couponNow.value)
+})
+let couponExpiryTimer
+onMounted(() => {
+  couponExpiryTimer = window.setInterval(() => { couponNow.value = Date.now() }, 15000)
+})
+onBeforeUnmount(() => {
+  if (couponExpiryTimer) window.clearInterval(couponExpiryTimer)
+})
 const couponRedeemApi = 'https://bd2-coupon-proxy.bd2viewer.workers.dev/'
 function couponResultKey(nickname, code) { return `${nickname.trim().toLocaleLowerCase()}::${code}` }
 function couponStatus(code) { return couponResultStore.value[couponResultKey(couponNickname.value, code)]?.status || '' }
@@ -111,8 +123,10 @@ async function claimAllCoupons() {
   saveCouponNickname()
   couponClaiming.value = true
   try {
-    for (let index = 0; index < couponList.length; index += 1) {
-      const coupon = couponList[index]
+    const couponsToClaim = activeCouponList.value
+    for (let index = 0; index < couponsToClaim.length; index += 1) {
+      const coupon = couponsToClaim[index]
+      if (coupon.expiresAt && Date.parse(coupon.expiresAt) <= Date.now()) continue
       const previous = couponResultStore.value[couponResultKey(nickname, coupon.code)]?.status
       if (previous === 'success' || previous === 'already') continue
       saveCouponResult(nickname, coupon.code, 'claiming')
@@ -131,7 +145,7 @@ async function claimAllCoupons() {
         console.error('Coupon redemption failed:', error)
         saveCouponResult(nickname, coupon.code, 'network', error?.message || 'Fetch failed')
       }
-      if (index < couponList.length - 1) await new Promise(resolve => window.setTimeout(resolve, 900))
+      if (index < couponsToClaim.length - 1) await new Promise(resolve => window.setTimeout(resolve, 900))
     }
   } finally {
     couponClaiming.value = false
@@ -821,7 +835,7 @@ onBeforeUnmount(() => {
         <label class="coupon-nickname-label" for="coupon-nickname">{{ t('Enter your in-game nickname') }}</label>
         <input id="coupon-nickname" v-model="couponNickname" class="coupon-nickname-input" type="text" autocomplete="nickname" maxlength="40" :placeholder="t('Enter your in-game nickname')" @input="saveCouponNickname" />
         <div class="coupon-list">
-          <article v-for="coupon in couponList" :key="coupon.code" class="coupon-card">
+          <article v-for="coupon in activeCouponList" :key="coupon.code" class="coupon-card">
             <div class="coupon-card-main">
               <div class="coupon-card-code">{{ coupon.code }}</div>
               <div class="coupon-card-reward">{{ locale === 'ru' ? coupon.rewardRu : coupon.reward }}</div>
