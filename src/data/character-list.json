@@ -361,6 +361,7 @@
   },
   "400101": {
     "charName": "Lilith (Npc)",
+    "assetFolder": "Unknown_NPC",
     "costumeName": "",
     "spine": "npc400101",
     "cutscene": "",

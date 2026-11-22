@@ -154,6 +154,7 @@ async function claimAllCoupons() {
 const assetBaseUrl = import.meta.env.VITE_ASSET_BASE_URL || import.meta.env.BASE_URL
 function getCharacterFolderName(character, id) {
   if (id === 'ellin') return 'Ellin'
+  if (character.assetFolder) return character.assetFolder
   return [character.charName, character.costumeName].filter(Boolean).join(' ').replace(/\s*\(Npc\)\s*/gi, ' ').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '').replace(/&/g, ' And ').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').replace(/_+/g, '_')
 }
 function returnToStart() {
