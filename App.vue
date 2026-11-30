@@ -73,6 +73,7 @@ const couponList = [
   { code: 'BURAJOMGMGAN', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '22/11/2026', expiresAt: '2026-11-22T17:59:00Z' },
   { code: 'BD2RADIOMINE', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00Z' },
   { code: '2026BD2NOV', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00Z' },
+  { code: '2026BD2DEC', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00Z' },
   { code: 'BD2RADIOWOLF', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00Z' },
   { code: 'COFFEEWITHMASTER', reward: 'Dias x600', rewardRu: 'Dias x600', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'BD22026SUMMER', reward: 'Refining Powder x100k', rewardRu: 'Refining Powder x100k', expires: 'Permanent', expiresRu: 'Бессрочный' },
