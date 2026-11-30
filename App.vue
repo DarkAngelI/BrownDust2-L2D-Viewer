@@ -70,11 +70,10 @@ const couponResultsStorageKey = 'browndust2-l2d-viewer-coupon-results'
 const couponNickname = ref((() => { try { return window.localStorage.getItem(couponNicknameStorageKey) || '' } catch { return '' } })())
 const couponResultStore = ref((() => { try { const value = JSON.parse(window.localStorage.getItem(couponResultsStorageKey) || '{}'); return value && typeof value === 'object' ? value : {} } catch { return {} } })())
 const couponList = [
-  { code: 'BURAJOMGMGAN', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '22/11/2026', expiresAt: '2026-11-22T17:59:00Z' },
-  { code: 'BD2RADIOMINE', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00Z' },
+  { code: 'BD2RADIOMINE', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T15:00:00Z' },
   { code: '2026BD2NOV', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00Z' },
-  { code: '2026BD2DEC', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00Z' },
-  { code: 'BD2RADIOWOLF', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00Z' },
+  { code: '2026BD2DEC', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', startsAt: '2026-11-30T15:00:00Z', expiresAt: '2026-12-31T15:00:00Z' },
+  { code: 'BD2RADIOWOLF', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T15:00:00Z' },
   { code: 'COFFEEWITHMASTER', reward: 'Dias x600', rewardRu: 'Dias x600', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'BD22026SUMMER', reward: 'Refining Powder x100k', rewardRu: 'Refining Powder x100k', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'SQUARE1000DEKO', reward: 'Deco Coin x1000', rewardRu: 'Deco Coin x1000', expires: 'Permanent', expiresRu: 'Бессрочный' },
@@ -83,15 +82,25 @@ const couponList = [
 ]
 const couponNow = ref(Date.now())
 const activeCouponList = computed(() => {
-  couponNow.value
-  return couponList.filter(coupon => !coupon.expiresAt || Date.parse(coupon.expiresAt) > couponNow.value)
+  const now = couponNow.value
+  return couponList.filter(coupon => {
+    const startsAt = coupon.startsAt ? Date.parse(coupon.startsAt) : 0
+    const expiresAt = coupon.expiresAt ? Date.parse(coupon.expiresAt) : Infinity
+    return startsAt <= now && expiresAt > now
+  })
 })
 let couponExpiryTimer
+function refreshCouponNow() { couponNow.value = Date.now() }
 onMounted(() => {
-  couponExpiryTimer = window.setInterval(() => { couponNow.value = Date.now() }, 15000)
+  refreshCouponNow()
+  couponExpiryTimer = window.setInterval(refreshCouponNow, 5000)
+  window.addEventListener('focus', refreshCouponNow)
+  document.addEventListener('visibilitychange', refreshCouponNow)
 })
 onBeforeUnmount(() => {
   if (couponExpiryTimer) window.clearInterval(couponExpiryTimer)
+  window.removeEventListener('focus', refreshCouponNow)
+  document.removeEventListener('visibilitychange', refreshCouponNow)
 })
 const couponRedeemApi = 'https://bd2-coupon-proxy.bd2viewer.workers.dev/'
 function couponResultKey(nickname, code) { return `${nickname.trim().toLocaleLowerCase()}::${code}` }
@@ -127,7 +136,8 @@ async function claimAllCoupons() {
     const couponsToClaim = activeCouponList.value
     for (let index = 0; index < couponsToClaim.length; index += 1) {
       const coupon = couponsToClaim[index]
-      if (coupon.expiresAt && Date.parse(coupon.expiresAt) <= Date.now()) continue
+      const now = Date.now()
+      if ((coupon.startsAt && Date.parse(coupon.startsAt) > now) || (coupon.expiresAt && Date.parse(coupon.expiresAt) <= now)) continue
       const previous = couponResultStore.value[couponResultKey(nickname, coupon.code)]?.status
       if (previous === 'success' || previous === 'already') continue
       saveCouponResult(nickname, coupon.code, 'claiming')
