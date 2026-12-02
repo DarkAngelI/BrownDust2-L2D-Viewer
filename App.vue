@@ -74,6 +74,7 @@ const couponList = [
   { code: '2026BD2NOV', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00+03:00' },
   { code: '2026BD2DEC', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00+03:00' },
   { code: 'BD2RADIOWOLF', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00+03:00' },
+  { code: 'BD2RADIOSANTA', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '01/01/2027', expiresAt: '2027-01-01T17:59:00+03:00' },
   { code: 'COFFEEWITHMASTER', reward: 'Dias x600', rewardRu: 'Dias x600', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'BD22026SUMMER', reward: 'Refining Powder x100k', rewardRu: 'Refining Powder x100k', expires: 'Permanent', expiresRu: 'Бессрочный' },
   { code: 'SQUARE1000DEKO', reward: 'Deco Coin x1000', rewardRu: 'Deco Coin x1000', expires: 'Permanent', expiresRu: 'Бессрочный' },
