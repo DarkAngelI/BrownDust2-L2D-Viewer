@@ -1933,8 +1933,9 @@
     "spine": "char003502",
     "cutscene": "cutscene_char003502",
     "dating": "",
-    "icon": "000201",
-    "audio": ""
+    "icon": "003502",
+    "audio": "",
+    "assetFolder": "Justia_Pure_Sacred_Santa"
   },
   "003694": {
     "charName": "Olivier",
@@ -1942,7 +1943,7 @@
     "spine": "char003694",
     "cutscene": "cutscene_char003694",
     "dating": "",
-    "icon": "003601",
+    "icon": "003694",
     "audio": ""
   },
   "067592": {
@@ -1951,7 +1952,7 @@
     "spine": "char067592",
     "cutscene": "cutscene_char067592",
     "dating": "",
-    "icon": "067502",
+    "icon": "067592",
     "audio": ""
   },
   "067804": {
@@ -1960,7 +1961,7 @@
     "spine": "char067804",
     "cutscene": "cutscene_char067804",
     "dating": "",
-    "icon": "067801",
+    "icon": "067804",
     "audio": ""
   }
 }
