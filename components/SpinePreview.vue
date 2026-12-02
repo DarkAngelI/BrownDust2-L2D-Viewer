@@ -861,7 +861,11 @@ function createPlayer(config, token) {
       padBottom: 50,
       transitionTime: 0,
     },
-    update: () => {
+    update: (instance) => {
+      // Spine applies animation timelines before this callback. Re-apply hidden
+      // slot alpha here so animated color keys cannot make hidden layers visible.
+      applyHiddenLayers(instance)
+      updateSkeletonWorldTransform(instance?.skeleton)
       if (camera && cameraViewReady) syncCameraToRenderer()
     },
     success: (instance) => {
@@ -1031,6 +1035,7 @@ function seek(progress) {
   if (!entry || !Number.isFinite(duration) || duration <= 0) return
   entry.trackTime = Math.max(0, Math.min(duration, progress * duration))
   state.apply(player.skeleton)
+  applyHiddenLayers(player)
   updateSkeletonWorldTransform(player.skeleton)
 }
 function setZoom(value) {
@@ -1214,6 +1219,7 @@ async function saveScreenshot(transparent = false) {
       renderCamera.zoom = cam.zoom
       renderCamera.update()
     }
+    applyHiddenLayers(instance)
     instance.drawFrame?.(false)
 
     if (canvas.width !== targetSize || canvas.height !== targetSize) {
@@ -1269,6 +1275,7 @@ async function saveScreenshot(transparent = false) {
       renderCamera.zoom = cam.zoom
       renderCamera.update()
     }
+    applyHiddenLayers(instance)
     instance.drawFrame?.(false)
   }
 
@@ -1442,10 +1449,10 @@ async function exportAnimation(format, transparent = false) {
       const samples=[]
       for(let frame=0;frame<totalFrames;frame++){
         if(player!==instance)throw new Error('The selected character changed during export.')
-        instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
+        applyHiddenLayers(instance);instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
         samples.push(createGifSample(frameCanvas,sampleCanvas,sampleContext))
         emit('progress',((frame+1)/totalFrames)*0.4)
-        if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);updateSkeletonWorldTransform(skeleton, 'update')}
+        if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);applyHiddenLayers(instance);updateSkeletonWorldTransform(skeleton, 'update')}
         if(frame%8===7)await new Promise(resolve=>requestAnimationFrame(resolve))
       }
       gifPalette=createGifPalette(samples,transparent)
@@ -1484,27 +1491,27 @@ async function exportAnimation(format, transparent = false) {
     if(format!=='gif'){
       for(let frame=0;frame<totalFrames;frame++){
         if(player!==instance)throw new Error('The selected character changed during export.')
-        instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
+        applyHiddenLayers(instance);instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
         if(format==='frames'){
           const blob=await new Promise((resolve,reject)=>frameCanvas.toBlob(value=>value?resolve(value):reject(new Error('Could not encode animation frame.')),'image/png'))
           zip.file(`frame_${String(frame).padStart(4,'0')}.png`,blob)
         }else await videoSource.add(frame/fps,1/fps)
         emit('progress',(frame+1)/totalFrames);emit('duration',duration)
-        if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);updateSkeletonWorldTransform(skeleton, 'update')}
+        if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);applyHiddenLayers(instance);updateSkeletonWorldTransform(skeleton, 'update')}
         if(frame%5===4)await new Promise(resolve=>requestAnimationFrame(resolve))
       }
     }else{
       const visiblePalette=transparent?gifPalette.slice(1):gifPalette
       for(let frame=0;frame<totalFrames;frame++){
         if(player!==instance)throw new Error('The selected character changed during export.')
-        instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
+        applyHiddenLayers(instance);instance.drawFrame?.(false);drawExportFrame(context,frameCanvas.width,frameCanvas.height,canvas,transparent)
         const imageData=context.getImageData(0,0,frameCanvas.width,frameCanvas.height)
         const indices=ditherGifFrame(imageData,visiblePalette,gifLookup,transparent)
         const options={delay:50}
         if(frame===0){options.palette=gifPalette;options.repeat=0;if(transparent){options.transparent=true;options.transparentIndex=0}}
         gifEncoder.writeFrame(indices,frameCanvas.width,frameCanvas.height,options)
         emit('progress',0.4+((frame+1)/totalFrames)*0.6);emit('duration',duration)
-        if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);updateSkeletonWorldTransform(skeleton, 'update')}
+        if(frame<totalFrames-1){state.update(stepDuration);state.apply(skeleton);applyHiddenLayers(instance);updateSkeletonWorldTransform(skeleton, 'update')}
         if(frame%3===2)await new Promise(resolve=>requestAnimationFrame(resolve))
       }
     }

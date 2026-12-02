@@ -360,7 +360,8 @@
     "audio": ""
   },
   "400101": {
-    "charName": "Unknown NPC (Npc)",
+    "charName": "Lilith (Npc)",
+    "assetFolder": "Unknown_NPC",
     "costumeName": "",
     "spine": "npc400101",
     "cutscene": "",

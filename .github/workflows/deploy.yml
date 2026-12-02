@@ -1,4 +1,4 @@
-name: Coupon update
+name: New coupon
 
 on:
   push:
