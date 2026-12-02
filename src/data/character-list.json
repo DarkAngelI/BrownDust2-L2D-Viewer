@@ -1926,5 +1926,41 @@
     "cutscene": "cutscene_char068001",
     "dating": "",
     "audio": "Char068001_BattleReady"
+  },
+  "003502": {
+    "charName": "Justia",
+    "costumeName": "Pure Santa Sacred",
+    "spine": "char003502",
+    "cutscene": "cutscene_char003502",
+    "dating": "",
+    "icon": "000201",
+    "audio": ""
+  },
+  "003694": {
+    "charName": "Olivier",
+    "costumeName": "Magical Winter",
+    "spine": "char003694",
+    "cutscene": "cutscene_char003694",
+    "dating": "",
+    "icon": "003601",
+    "audio": ""
+  },
+  "067592": {
+    "charName": "Luvencia",
+    "costumeName": "Override Santa",
+    "spine": "char067592",
+    "cutscene": "cutscene_char067592",
+    "dating": "",
+    "icon": "067502",
+    "audio": ""
+  },
+  "067804": {
+    "charName": "Mamonir",
+    "costumeName": "Miracle Santa",
+    "spine": "char067804",
+    "cutscene": "cutscene_char067804",
+    "dating": "",
+    "icon": "067801",
+    "audio": ""
   }
 }
