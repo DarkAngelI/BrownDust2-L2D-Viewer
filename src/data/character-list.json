@@ -1505,7 +1505,8 @@
     "cutscene": "cutscene_char061492",
     "dating": "illust_dating12",
     "datingUsesTracks": true,
-    "audio": "Char061492_BattleReady"
+    "audio": "Char061492_BattleReady",
+    "runtimeVersion": "4.2"
   },
   "062001": {
     "charName": "Andrew",
@@ -1570,7 +1571,8 @@
     "cutscene": "cutscene_char065193",
     "dating": "illust_dating21",
     "datingUsesTracks": true,
-    "audio": "Char065193_BattleReady"
+    "audio": "Char065193_BattleReady",
+    "runtimeVersion": "4.2"
   },
   "065802": {
     "charName": "Nartas",
@@ -1951,9 +1953,14 @@
     "costumeName": "Override Santa",
     "spine": "char067592",
     "cutscene": "cutscene_char067592",
-    "dating": "",
+    "dating": "illust_dating23_1",
     "icon": "067592",
-    "audio": ""
+    "audio": "",
+    "datingVariants": [
+      "illust_dating23_1",
+      "illust_dating23_2"
+    ],
+    "datingUsesTracks": true
   },
   "067804": {
     "charName": "Mamonir",
