@@ -72,6 +72,8 @@ const couponResultsStorageKey = 'browndust2-l2d-viewer-coupon-results'
 const couponNickname = ref((() => { try { return window.localStorage.getItem(couponNicknameStorageKey) || '' } catch { return '' } })())
 const couponResultStore = ref((() => { try { const value = JSON.parse(window.localStorage.getItem(couponResultsStorageKey) || '{}'); return value && typeof value === 'object' ? value : {} } catch { return {} } })())
 const couponList = [
+  { code: 'BD2KRCMFIRST', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '09/12/2026', expiresAt: '2026-12-09T17:59:00+03:00' },
+  { code: 'BD2UNZIPPED', reward: '5 Draw Tickets', rewardRu: '5 Draw Tickets', expires: '07/12/2026', expiresAt: '2026-12-07T17:59:00+03:00' },
   { code: 'BD2RADIOMINE', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00+03:00' },
   { code: '2026BD2NOV', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '30/11/2026', expiresAt: '2026-11-30T17:59:00+03:00' },
   { code: '2026BD2DEC', reward: '3 Draw Tickets', rewardRu: '3 Draw Tickets', expires: '31/12/2026', expiresAt: '2026-12-31T17:59:00+03:00' },
